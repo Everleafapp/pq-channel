@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.env
+.env.*
+# Never commit secret keys or pairing state.
+*.key
+*.secret

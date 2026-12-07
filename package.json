@@ -1,0 +1,65 @@
+{
+  "name": "@everleaf/pq-channel",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hybrid post-quantum encryption for wallet data flows: X25519 + ML-KEM-768 key exchange, sealed boxes, device pairing and encrypted payment notes.",
+  "keywords": [
+    "post-quantum",
+    "ml-kem",
+    "fips-203",
+    "kyber",
+    "x25519",
+    "hybrid-kem",
+    "sealed-box",
+    "pairing",
+    "ml-dsa",
+    "everleaf"
+  ],
+  "homepage": "https://github.com/Everleafapp/pq-channel#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Everleafapp/pq-channel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Everleafapp/pq-channel/issues"
+  },
+  "license": "MIT",
+  "author": "Leaf <leaf@everleaf-app.xyz>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "docs"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && node --test build/test/*.test.js",
+    "clean": "rm -rf dist build",
+    "vectors": "tsc -p tsconfig.test.json && node build/scripts/gen-vectors.js",
+    "prepare": "npm run build"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.4.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}
