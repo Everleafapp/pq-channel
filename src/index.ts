@@ -1,7 +1,8 @@
 export * from "./suite.js";
 export { generateKeyPair, publicKeyOf, encapsulate, decapsulate, fingerprint, splitPublicKey, type KeyPair, type Encapsulation } from "./kem.js";
 export { DecryptError } from "./aead.js";
-export { seal, open, kindOf, SEAL_OVERHEAD, type SealOptions } from "./seal.js";
+export { seal, open, kindOf, suiteOf, SEAL_OVERHEAD, type SealOptions } from "./seal.js";
+export { SUITES, SUITE_1, SUITE_2, DEFAULT_SUITES, negotiate, encodeSuiteList, decodeSuiteList, negotiationTranscript, suiteById, NoCommonSuite, type CipherSuite, type SuiteId } from "./suites.js";
 export { generateSigningKeyPair, sign, verify, sealSigned, openSigned, SIGN_PUBLIC_KEY_LENGTH, SIGNATURE_LENGTH, type SigningKeyPair } from "./sign.js";
 export { sealCardDetails, openCardDetails, luhnValid, validateCard, type CardDetails, type CardSealOptions } from "./card.js";
 export { sealNote, openNote, type PaymentNote, type NoteOptions, type OpenNoteOptions } from "./notes.js";
