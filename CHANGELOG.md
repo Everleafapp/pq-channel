@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Cipher suites: the first header byte names the suite. Suite 1 is the 0.1.0 hybrid, byte for byte. Suite 2 is
+  X-Wing (draft-connolly-cfrg-xwing-kem-10) from `@noble/post-quantum` 0.7.1, experimental and opt-in on both ends
+  (`seal(..., { suite: 2 })`, `open(..., { accept: [1, 2] })`); signed boxes pass both options through.
+- `negotiate`, suite-list encoding and `negotiationTranscript` (anti-downgrade binding), with tests.
+- `suiteOf(box)`.
+- docs/CRYPTO-AGILITY.md: the rules for adding suites and a design for a non-lattice suite 3 (not built).
+
 ## 0.1.0 (2026-12-07)
 
 First release. Beta, not audited.

@@ -80,15 +80,33 @@ More in [`examples/`](examples) (run them after `npm run build`) and [docs/INTEG
 
 Every format is written down in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
+## Cipher suites
+
+Suite 1 (X25519 + ML-KEM-768, HKDF-SHA256 combiner) is the default and the only one used unless you ask. Suite 2
+is X-Wing (draft-connolly-cfrg-xwing-kem-10, from `@noble/post-quantum` 0.7.1), experimental and opt-in on both
+ends:
+
+```ts
+import { SUITE_2, seal, open, negotiate } from "@everleaf/pq-channel";
+const k = SUITE_2.generateKeyPair();
+const box = seal(k.publicKey, data, { suite: 2 });
+open(k.secretKey, box, { accept: [1, 2] });
+negotiate([2, 1], peerSuites); // first of our preferences the peer also has
+```
+
+How suites are added, the downgrade rules and the plan for a non-lattice suite: [docs/CRYPTO-AGILITY.md](docs/CRYPTO-AGILITY.md).
+
 ## Tests
 
-`npm test` runs 41 tests:
+`npm test` runs 48 tests:
 
 - **NIST ACVP known answers** for ML-KEM-768 (key generation, encapsulation, decapsulation including modified
   ciphertexts) and ML-DSA-65 signature verification, copied unchanged from the NIST ACVP server into `test/vectors/`.
 - **RFC vectors** for X25519 (RFC 7748), HKDF-SHA256 (RFC 5869) and XChaCha20-Poly1305 (CFRG draft A.3.1).
 - **Our own vectors** (`test/vectors/hybrid-v1.json`) for the combiner and the sealed box, so a second
   implementation can match byte for byte.
+- **X-Wing cross-check**: suite 2's key pair and shared secret rebuilt by hand from the draft and compared with the
+  library; suite negotiation, suite-list encoding and the anti-downgrade transcript.
 - Round trips, a flipped bit in every part of every format, wrong keys, contexts and bindings, expired boxes,
   swapped pairing offers and answers, replayed and reflected session frames.
 
