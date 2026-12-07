@@ -1,6 +1,6 @@
 {
   "name": "@everleaf/pq-channel",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Hybrid post-quantum encryption for wallet data flows: X25519 + ML-KEM-768 key exchange, sealed boxes, device pairing and encrypted payment notes.",
   "keywords": [
