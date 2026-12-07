@@ -51,7 +51,7 @@ both ciphertexts and the full recipient key into the KDF stops component swaps a
 ```
 header    = version (0x01) || kind (seal 0x01, signed 0x02, note 0x03, card 0x04)
 enc, ss   = Encaps(recipient_pk)
-key||nonce= HKDF-Expand(ss, "seal" || len32(header || len32(context)) || header || len32(context), 56)
+key||nonce= HKDF-Expand(prk = ss, info = "seal" || len32(header || len32(context)), 56)
 ct        = XChaCha20-Poly1305(key, nonce, aad = header || len32(aad)).Encrypt(pad?(plaintext))
 box       = header || enc || ct
 ```
