@@ -8,3 +8,8 @@ build/
 # Never commit secret keys or pairing state.
 *.key
 *.secret
+rust/target/
+rust/fuzz/target/
+rust/fuzz/corpus/
+rust/fuzz/artifacts/
+rust/fuzz/coverage/

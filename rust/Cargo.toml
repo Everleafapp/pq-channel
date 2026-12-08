@@ -1,0 +1,33 @@
+[package]
+name = "pq-channel"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT"
+authors = ["Leaf <leaf@everleaf-app.xyz>"]
+description = "Hybrid post-quantum encryption for wallet data flows (X25519 + ML-KEM-768 and X-Wing), byte-compatible with the pq-channel TypeScript package."
+repository = "https://github.com/Everleafapp/pq-channel"
+homepage = "https://github.com/Everleafapp/pq-channel/tree/main/rust"
+documentation = "https://docs.rs/pq-channel"
+readme = "README.md"
+keywords = ["post-quantum", "ml-kem", "x25519", "hybrid-kem", "x-wing"]
+categories = ["cryptography"]
+include = ["src/**/*.rs", "tests/**/*.rs", "tests/vectors/*.json", "Cargo.toml", "README.md", "LICENSE"]
+
+[dependencies]
+ml-kem = { version = "=0.3.4", default-features = false, features = ["hazmat", "zeroize"] }
+ml-dsa = { version = "=0.1.2", default-features = false, features = ["alloc", "zeroize"] }
+x25519-dalek = { version = "=3.0.0", features = ["static_secrets"] }
+chacha20poly1305 = { version = "=0.11.0", default-features = false, features = ["alloc", "zeroize"] }
+hkdf = "=0.13.0"
+hmac = "=0.13.0"
+sha2 = { version = "=0.11.3", default-features = false }
+sha3 = { version = "=0.12.0", default-features = false }
+shake = { version = "=0.1.0", default-features = false }
+getrandom = "=0.4.4"
+serde_json = "=1.0.157"
+zeroize = "=1.9.2"
+
+[dev-dependencies]
+x-wing = { version = "=0.1.1", features = ["hazmat"] }
+proptest = "=1.12.0"
