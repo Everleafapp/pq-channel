@@ -26,3 +26,23 @@ jobs:
       - run: npm test
       - name: examples
         run: for f in examples/*.mjs; do node "$f"; done
+
+  rust:
+    name: rust crate (fmt, clippy, tests, differential fuzz)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: npm ci && npm test
+      - working-directory: rust
+        run: cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
+      - working-directory: rust
+        run: cargo package --locked
+      - working-directory: rust
+        run: cargo run --release --example diff_fuzz -- --iterations 300 --seed ${{ github.run_number }}
