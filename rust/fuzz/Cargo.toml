@@ -1,0 +1,32 @@
+[package]
+name = "pq-channel-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+pq-channel = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "open_box"
+path = "fuzz_targets/open_box.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "pairing_messages"
+path = "fuzz_targets/pairing_messages.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "text_and_frames"
+path = "fuzz_targets/text_and_frames.rs"
+test = false
+doc = false
