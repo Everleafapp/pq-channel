@@ -7,7 +7,8 @@ notes. Hybrid **X25519 + ML-KEM-768** (NIST FIPS 203) key exchange, **HKDF-SHA25
 > **Beta, not audited.** The primitives come from the audited `@noble` libraries, but this protocol and its code are
 > new and have had no independent review. Don't rely on it alone for anything you can't afford to lose.
 
-Made by [Everleaf](https://everleaf-app.xyz). Pure TypeScript, runs in browsers and Node 20.19+.
+Made by [Everleaf](https://everleaf-app.xyz). TypeScript for browsers and Node 20.19+, and a Rust crate in
+[`rust/`](rust) that reads and writes the same bytes.
 
 ## Why
 
@@ -34,10 +35,11 @@ the case where ML-KEM turns out weaker than thought.
 
 ## Install
 
-Not on npm yet. From a clone:
+Not on npm or crates.io yet (both packages are ready to publish). From a clone:
 
 ```sh
-npm ci && npm run build && npm test
+npm ci && npm run build && npm test          # TypeScript
+cd rust && cargo test                        # Rust
 ```
 
 ## Use
@@ -96,15 +98,28 @@ negotiate([2, 1], peerSuites); // first of our preferences the peer also has
 
 How suites are added, the downgrade rules and the plan for a non-lattice suite: [docs/CRYPTO-AGILITY.md](docs/CRYPTO-AGILITY.md).
 
+## Rust
+
+[`rust/`](rust) is the `pq-channel` crate, byte-compatible with this package: both suites, sealed and signed boxes,
+card boxes, notes, pairing and sessions. It is built on RustCrypto `ml-kem`, `ml-dsa`, `chacha20poly1305`, `hkdf`,
+`sha2`, `sha3` and on `x25519-dalek`; the exact versions and the few API differences are in
+[rust/README.md](rust/README.md).
+
+Compatibility is checked three ways: the Rust tests run this package's vector files unchanged; each side writes
+cross-language vectors (`test/vectors/cross-ts.json`, `rust/tests/vectors/cross-rust.json`) that the other side
+rebuilds byte for byte; and a differential fuzzer (`rust/examples/diff_fuzz.rs` driving
+`scripts/diff-harness.ts`) compares both on random and broken inputs. The runs are recorded in [runs/](runs).
+
 ## Tests
 
-`npm test` runs 48 tests:
+`npm test` runs 52 tests:
 
 - **NIST ACVP known answers** for ML-KEM-768 (key generation, encapsulation, decapsulation including modified
   ciphertexts) and ML-DSA-65 signature verification, copied unchanged from the NIST ACVP server into `test/vectors/`.
 - **RFC vectors** for X25519 (RFC 7748), HKDF-SHA256 (RFC 5869) and XChaCha20-Poly1305 (CFRG draft A.3.1).
 - **Our own vectors** (`test/vectors/hybrid-v1.json`) for the combiner and the sealed box, so a second
   implementation can match byte for byte.
+- **Cross-language vectors** made by the Rust crate, rebuilt here byte for byte.
 - **X-Wing cross-check**: suite 2's key pair and shared secret rebuilt by hand from the draft and compared with the
   library; suite negotiation, suite-list encoding and the anti-downgrade transcript.
 - Round trips, a flipped bit in every part of every format, wrong keys, contexts and bindings, expired boxes,
@@ -117,7 +132,6 @@ How suites are added, the downgrade rules and the plan for a non-lattice suite: 
 - The pairing check number is only as good as the user who compares it.
 - The card flow keeps the server from *storing* card details in plain text. A server that is fully compromised
   while a card is being issued can still read that card.
-- A Rust version is planned, not written.
 
 ## License
 
