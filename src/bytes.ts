@@ -16,8 +16,13 @@ export function utf8(s: string): Uint8Array {
   return new TextEncoder().encode(s);
 }
 
+/**
+ * Strict UTF-8 decoding. `ignoreBOM: true` keeps a leading U+FEFF as text: without it, TextDecoder drops it, so a
+ * pairing label that starts with U+FEFF decoded to a different string than the one hashed by the other side, and the
+ * pairing failed key confirmation. Found by differential fuzzing against the Rust crate.
+ */
 export function fromUtf8(b: Uint8Array): string {
-  return new TextDecoder("utf-8", { fatal: true }).decode(b);
+  return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(b);
 }
 
 export function hexToBytes(hex: string): Uint8Array {

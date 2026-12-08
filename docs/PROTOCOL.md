@@ -94,6 +94,10 @@ The initiator checks `tag`, then both screens show the SAS and the user confirms
 5 minutes. Typed codes are the first 40 bits of the session id in Crockford base32 (`XXXX-XXXX`): the code finds the
 offer on a relay, and the SAS is what authenticates it.
 
+Labels are UTF-8 (at most 32 bytes) and are hashed as the exact bytes that were sent. Decoders must keep every
+byte, including a leading byte order mark (U+FEFF); a decoder that drops it computes a different `T` and the
+pairing fails key confirmation (the TypeScript package did this before 0.2.0).
+
 Session frames: `0x01 0x20 || counter(u64) || XChaCha20-Poly1305(k_dir, 0^16 || counter, aad = header || counter
 || session_id)`. Counters must go up; a receiver drops anything not newer than the last frame it accepted.
 

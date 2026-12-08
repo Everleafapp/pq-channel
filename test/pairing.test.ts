@@ -94,3 +94,12 @@ test("session frames: replay, reflection, reordering and tampering fail", () => 
   assert.throws(() => d.session.decrypt(d.session.encrypt(utf8("me"))), DecryptError); // reflected to sender
   assert.throws(() => phone.session.decrypt(flip(d.session.encrypt(utf8("x")), 12)), DecryptError);
 });
+
+test("a label that starts with U+FEFF survives pairing (found by differential fuzzing against the Rust crate)", () => {
+  const desktop = createOffer("﻿Desk", { now });
+  assert.equal(decodeOffer(desktop.bytes).label, "﻿Desk");
+  const phone = answerOffer(desktop.bytes, generateKeyPair(), { label: "﻿Phone", now });
+  const d = acceptAnswer(desktop, phone.answer, { now });
+  assert.equal(d.sas, phone.sas);
+  assert.equal(d.peerLabel, "﻿Phone");
+});
